@@ -861,6 +861,7 @@
         const PRICE_GRADING_MYTHIC = 100000;
         function orderGradingMythic() {
             const message = `Halo Admin Dolphin Joki, saya mau order *Paket Grading Mythic* (Rp ${PRICE_GRADING_MYTHIC.toLocaleString('id-ID')}). Mohon info slot dan cara ordernya. Terima kasih.`;
+            try { fetch("/api/notif", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ orderId: "GRADING-" + Date.now(), nominal: PRICE_GRADING_MYTHIC, ringkasan: "Paket Grading Mythic" }) }).catch(() => {}); } catch (e) {}
             window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`, '_blank');
         }
         const ADMIN_PASSWORD = "puputmasam"; // Password khusus Admin untuk upload testi
@@ -1852,6 +1853,8 @@ _Halo Admin Dolphin Joki, orderan di atas sudah selesai (DONE 100%). Berikut say
             const randomNum = Math.floor(100000 + Math.random() * 900000);
             currentInvoice = activePage === 'regular' ? `INV-DJ${randomNum}` : `INV-GENDONG${randomNum}`;
             document.getElementById('modalInvNumber').innerText = "#" + currentInvoice;
+            // Notif order baru ke Sean Bot (tanpa email/password; gagal tidak menggagalkan order)
+            try { fetch("/api/notif", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ orderId: currentInvoice, nominal: currentBasePrice, ringkasan: (activePage === 'regular' ? "Joki Rank" : "Joki Gendong") + " — " + document.getElementById('summaryRow1Val').innerText + " ke " + document.getElementById('summaryRow2Val').innerText + " (" + currentTotalStars + " bintang)" }) }).catch(() => {}); } catch (e) {}
 
             const paymentBox = document.getElementById('modalPaymentBox');
             if (selectedPaymentObj.type === 'qris') {
